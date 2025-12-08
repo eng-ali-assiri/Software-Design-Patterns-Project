@@ -116,7 +116,23 @@ public class DrawingEngineManager implements ShapeSubject {
             }
         }
     }
-    
+    // NEW
+    private void notifyUpdate() {
+        System.out.println("→ Notifying " + observers.size() + " observers: update");
+        for (ShapeObserver observer : observers) {
+            try {
+                observer.update();
+            } catch (Exception e) {
+                System.err.println("✗ Observer notification failed: " + e.getMessage());
+            }
+        }
+    }
+    // ========== Update Method ==========
+
+public void triggerUpdate() {
+    notifyUpdate();
+    System.out.println("✓ Update notification sent to all observers");
+}
     // ========== NEW: Direct Methods for Command Pattern ==========
     
     public void addShapeDirectly(Shape shape) {

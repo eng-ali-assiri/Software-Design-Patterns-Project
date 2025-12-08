@@ -367,6 +367,12 @@ public void onShapesLoaded() {
     System.out.println("🔔 Observer notified: Shapes loaded");
     refreshUI();
 }
+// NEW
+@Override
+public void update() {
+    System.out.println("🔔 Observer notified: update() called");
+    refreshUI();
+}
 
 private void refreshUI() {
     redraw(CanvasBox);

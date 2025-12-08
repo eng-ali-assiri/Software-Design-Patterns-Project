@@ -13,4 +13,9 @@ public interface ShapeObserver {
         onCanvasCleared();
         System.out.println("Observer notified: Shapes loaded");
     }
+    
+
+    default void update() {
+        System.out.println("Observer: update() called");
+    }
 }
